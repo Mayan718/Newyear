@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#210b19">
+<title>For N — New Year 2027 ❤️</title>
+<style>
+:root{--pink:#ff6b9d;--rose:#ff2e75}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#fff6fa;background:radial-gradient(circle at 15% 10%,#64203d 0,transparent 32%),radial-gradient(circle at 90% 30%,#49132e 0,transparent 30%),linear-gradient(145deg,#170711,#2b0c20 55%,#12060f);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button,input{font:inherit}.hidden{display:none!important}
+.screen{min-height:100vh;display:grid;place-items:center;padding:28px 16px;position:relative;z-index:1}
+.panel{width:min(680px,100%);padding:clamp(24px,5vw,48px);border:1px solid #ffadcc59;border-radius:28px;background:#240a1bcc;box-shadow:0 20px 80px #090208aa;backdrop-filter:blur(12px);text-align:center}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:#ffacc8;font:600 11px Arial,sans-serif}
+.title{font-size:clamp(2.2rem,7vw,4.5rem);line-height:1.06;margin:16px 0;color:#ffe1eb;text-shadow:0 0 22px #ff4d8c88}
+.subtitle{color:#f5c5d6;line-height:1.7;font-size:1.05rem}
+.heart{color:#ff6497;display:inline-block;animation:beat 1s infinite}@keyframes beat{50%{transform:scale(1.25)}}
+.field{display:grid;gap:9px;text-align:left;max-width:320px;margin:24px auto 14px;color:#ffd2e1;font:13px Arial,sans-serif}
+.field input,.secret-input{width:100%;padding:14px 16px;border-radius:13px;border:1px solid #ff9fbd88;background:#fff8fb;color:#351323;outline:none}
+.btn{border:0;border-radius:999px;padding:14px 23px;background:linear-gradient(110deg,#ff8bb2,#ed286c);color:white;font:700 14px Arial,sans-serif;cursor:pointer;box-shadow:0 8px 25px #ed286c55;transition:.25s}
+.btn:hover{transform:translateY(-2px) scale(1.025);box-shadow:0 12px 32px #ed286c88}
+.btn.secondary{background:#ffffff12;border:1px solid #ffb5cc77;box-shadow:none}
+.hint{font:12px Arial,sans-serif;color:#ffc0d4;min-height:18px;margin-top:12px}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.floating{position:fixed;bottom:-30px;z-index:0;color:#ff8db5;opacity:.5;animation:floatUp linear forwards;pointer-events:none}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+#main{padding:36px 16px 70px}
+.hero{min-height:76vh;display:grid;place-items:center;text-align:center;position:relative;z-index:1}
+.hero-inner{max-width:850px;padding:30px 15px}
+.hero h1{font-size:clamp(3rem,10vw,6.8rem);margin:14px 0;background:linear-gradient(90deg,#fff,#ffb2cd,#fff);background-clip:text;color:transparent;filter:drop-shadow(0 0 18px #ff3c7c66);animation:shine 3s ease-in-out infinite alternate}
+@keyframes shine{to{filter:drop-shadow(0 0 32px #ff3c7caa)}}
+.hero p{font-size:clamp(1rem,3vw,1.3rem);color:#ffd0df;line-height:1.7}
+.scroll-note{font:11px Arial,sans-serif;letter-spacing:.18em;color:#d995ae;margin-top:38px}
+.section{width:min(900px,100%);margin:0 auto 24px;padding:clamp(22px,4vw,38px);border:1px solid #ffb0c933;border-radius:25px;background:#ffebf309;backdrop-filter:blur(8px);text-align:center;position:relative;z-index:1}
+.section h2{font-size:clamp(1.7rem,5vw,2.6rem);color:#ffd7e5;margin:4px 0 12px}
+.section p{line-height:1.75;color:#f2c2d2}
+.envelope{height:175px;max-width:380px;margin:24px auto 0;position:relative;cursor:pointer;filter:drop-shadow(0 12px 20px #0005)}
+.env-body{position:absolute;inset:30px 0 0;background:linear-gradient(135deg,#ff9fbd,#e83d78);border-radius:8px 8px 14px 14px}
+.env-body:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,transparent 49%,#ffbfd0 50%,transparent 51%),linear-gradient(215deg,transparent 49%,#f4779d 50%,transparent 51%);border-radius:8px}
+.flap{position:absolute;top:30px;left:0;width:100%;height:95px;background:#ffbdd0;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s;z-index:3}
+.seal{position:absolute;z-index:4;top:83px;left:calc(50% - 22px);width:44px;height:44px;border-radius:50%;background:#c91d58;display:grid;place-items:center;font-size:21px;transition:.5s}
+.envelope.open .flap{transform:rotateX(180deg)}.envelope.open .seal{opacity:0;transform:scale(.2)}
+.letter{max-width:580px;margin:20px auto 0;padding:clamp(20px,4vw,30px);border-radius:16px;background:#fff0f5;color:#64223d;text-align:left;line-height:1.8;animation:rise .8s ease}
+.letter h3{text-align:center;color:#c51f5b;font-size:1.5rem}
+@keyframes rise{from{opacity:0;transform:translateY(25px)}to{opacity:1;transform:none}}
+.wish-box{margin-top:22px;padding:20px;border:1px dashed #d94b7d;border-radius:14px;background:#ffe0eb}
+.wish-box h4{margin:0 0 8px;color:#b51f57;text-align:center;font-size:1.15rem}
+.wish-box p{color:#74324b;margin:8px 0}
+.wish-box input{display:block;max-width:280px;margin:12px auto;background:white}
+.wish-reveal{margin-top:16px;padding:17px;border-radius:12px;background:#ffd0e0;color:#8d1747;text-align:center;font-size:1.1rem;animation:rise .7s ease}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin:22px 0}
+.photo{aspect-ratio:4/5;border-radius:15px;overflow:hidden;background:linear-gradient(145deg,#77314f,#321326);border:2px solid #ffb3ca66;position:relative;box-shadow:0 8px 20px #0003}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+.photo span{position:absolute;inset:auto 0 0;padding:22px 8px 10px;background:linear-gradient(transparent,#160710cc);font:12px Arial,sans-serif}
+.gallery-note{font:12px Arial,sans-serif;color:#e9a9bf}
+.music-card{max-width:540px;margin:22px auto 0;padding:22px;border-radius:20px;background:#fff0f512;border:1px solid #ffb0c944}
+.vinyl{width:112px;height:112px;margin:0 auto 18px;border-radius:50%;background:repeating-radial-gradient(circle,#26101c 0 4px,#4c1b35 5px 7px);display:grid;place-items:center;animation:spin 5s linear infinite;animation-play-state:paused}
+.vinyl.playing{animation-play-state:running}.vinyl:after{content:"♥";width:35px;height:35px;border-radius:50%;background:#ff78a2;color:#8d1645;display:grid;place-items:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song-list{display:grid;gap:9px;margin:18px auto;max-width:420px}
+.song-choice{width:100%;text-align:left;border:1px solid #ffabc966;border-radius:12px;background:#ffffff0d;color:#ffe5ee;padding:12px 15px;cursor:pointer}
+.song-choice.active{background:#ed286c55;border-color:#ff9fbd}
+.song-choice small{display:block;color:#e5aabd;margin-top:4px}
+audio{width:100%;margin-top:12px}
+.footer{text-align:center;color:#c98da5;font:12px Arial,sans-serif;padding:28px 10px;position:relative;z-index:1}
+
+/* Extra romantic interactions */
+.progress-wrap{position:fixed;top:0;left:0;right:0;z-index:8;padding:10px 18px 12px;background:#1b0716eF;border-bottom:1px solid #ff9fbd33;backdrop-filter:blur(12px);font:11px Arial,sans-serif;color:#ffd7e5}
+.progress-top{display:flex;justify-content:space-between;max-width:900px;margin:0 auto 6px;letter-spacing:.06em}.progress-track{height:4px;max-width:900px;margin:auto;border-radius:9px;background:#ffffff20;overflow:hidden}#progressFill{height:100%;width:0;background:linear-gradient(90deg,#ff8bb2,#fff0f5);border-radius:9px;transition:width .25s}
+#main{padding-top:66px}
+.timeline{max-width:600px;margin:28px auto 0;text-align:left;position:relative;padding-left:26px}.timeline:before{content:"";position:absolute;left:11px;top:8px;bottom:12px;width:2px;background:linear-gradient(#ff8bb2,#9f315b)}.time-item{position:relative;display:flex;gap:15px;margin:0 0 25px}.time-dot{position:absolute;left:-26px;top:0;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:#f35b91;color:white;font-size:12px;box-shadow:0 0 15px #ff6b9d88}.time-item small{font:10px Arial,sans-serif;letter-spacing:.15em;color:#ff9fbd}.time-item h3{margin:5px 0;color:#ffe0eb;font-size:1.15rem}.time-item p{margin:0;color:#edb7ca}
+.notes-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:620px;margin:22px auto}.note-card{min-height:118px;border:1px solid #ffabc966;border-radius:16px;background:linear-gradient(145deg,#ff8bb21b,#ffffff08);color:#ffe5ee;padding:16px 10px;display:grid;place-items:center;gap:7px;cursor:pointer;transition:.2s}.note-card:hover,.note-card.active{transform:translateY(-3px);background:#ed286c33;border-color:#ff9fbd}.note-card strong{font-size:.98rem}.note-card small{font:11px Arial,sans-serif;color:#e9a9bf}.note-message{max-width:600px;margin:10px auto 0;padding:20px;border-radius:15px;background:#fff0f5;color:#7b2948;line-height:1.7;animation:rise .5s ease}
+.quiz-card{max-width:570px;margin:22px auto 0;padding:22px;border-radius:18px;background:#fff0f510;border:1px solid #ffb0c944}.quiz-count{font:11px Arial,sans-serif;color:#ffacc8;letter-spacing:.12em;text-transform:uppercase}.quiz-card h3{color:#ffe0eb;font-size:1.25rem;line-height:1.4}.quiz-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}.quiz-option{border:1px solid #ffabc966;border-radius:12px;background:#ffffff0d;color:#ffe5ee;padding:13px;cursor:pointer;min-height:48px}.quiz-option:disabled{opacity:.8;cursor:default}.quiz-option.chosen{background:#ed286c55;border-color:#ff9fbd}.quiz-feedback{min-height:25px;color:#ffc4d7;margin:15px 0;font-size:.95rem}.quiz-next{margin-top:8px}.final-promise{font-size:1.12rem!important;max-width:680px;margin:20px auto!important}.final-result{margin:20px auto 0;padding:18px;border-radius:14px;background:#fff0f5;color:#8d1747;max-width:600px;animation:rise .6s ease;line-height:1.7}
+.cursor-heart{position:fixed;z-index:9;pointer-events:none;color:#ff8bb2;font-size:16px;transform:translate(-50%,-50%);animation:cursorPop .8s ease-out forwards}@keyframes cursorPop{to{opacity:0;transform:translate(-50%,-90%) scale(1.8)}}
+.letter.typing p:not(.wish-box p){animation:letterLine .85s ease both}.letter.typing p:nth-of-type(2){animation-delay:.35s}.letter.typing p:nth-of-type(3){animation-delay:.7s}.letter.typing p:nth-of-type(4){animation-delay:1.05s}.letter.typing p:nth-of-type(5){animation-delay:1.4s}@keyframes letterLine{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:520px){#main{padding-top:58px}.progress-wrap{padding:8px 12px 9px}.notes-grid{gap:9px}.note-card{min-height:108px;padding:12px 7px}.note-card strong{font-size:.88rem}.quiz-card{padding:17px 12px}.quiz-options{grid-template-columns:1fr}.timeline{margin-left:8px}.final-promise{font-size:1rem!important}}
+@media(hover:none){.cursor-heart{display:none}}
+
+@media(max-width:520px){
+  html,body{width:100%;min-width:0}
+  body{font-size:16px}
+  .screen{min-height:100svh;padding:18px 12px;align-items:center}
+  .panel{width:100%;padding:25px 18px;border-radius:20px}
+  .eyebrow{font-size:10px;letter-spacing:.16em}
+  .title{font-size:clamp(2.25rem,12vw,3.4rem);margin:13px 0}
+  .subtitle{font-size:.96rem;line-height:1.6}
+  .field{width:100%;margin:20px auto 14px}
+  .field input,.secret-input{font-size:16px;min-height:48px}
+  .btn{min-height:46px;padding:13px 18px;font-size:13px;max-width:100%;white-space:normal}
+  #main{padding:14px 10px 38px}
+  .hero{min-height:68svh;padding:18px 0}
+  .hero-inner{padding:20px 5px}
+  .hero h1{font-size:clamp(2.65rem,13vw,4.2rem);line-height:1.08}
+  .hero p{font-size:1rem;line-height:1.6}
+  .scroll-note{font-size:10px;margin-top:25px}
+  .section{width:100%;margin:0 auto 15px;padding:22px 15px;border-radius:18px}
+  .section h2{font-size:1.65rem;line-height:1.2}
+  .section p{font-size:.96rem;line-height:1.65}
+  .envelope{height:150px;width:min(100%,320px);margin-top:18px}
+  .env-body{inset:25px 0 0}
+  .flap{top:25px;height:82px}
+  .seal{top:70px}
+  .letter{padding:18px 15px;margin-top:16px;font-size:.96rem;line-height:1.7;overflow-wrap:anywhere}
+  .letter h3{font-size:1.3rem}
+  .wish-box{padding:15px 12px;margin-top:18px}
+  .wish-box h4{font-size:1.05rem}
+  .wish-box input{max-width:none;width:100%;margin:12px 0}
+  .wish-reveal{font-size:1rem;padding:14px 11px}
+  .gallery{grid-template-columns:1fr;max-width:310px;margin:18px auto}
+  .photo{aspect-ratio:4/4.4}
+  #prev,#next{margin:4px 2px}
+  .music-card{padding:17px 12px;margin-top:17px}
+  .vinyl{width:94px;height:94px}
+  .song-list{gap:8px}
+  .song-choice{min-height:48px;padding:12px}
+  audio{max-width:100%;height:42px}
+  #previousSong,#nextSong{margin:4px 2px}
+  .footer{padding:20px 8px;font-size:11px}
+}
+@media(max-width:360px){
+  .panel{padding:22px 14px}
+  .section{padding:19px 12px}
+  .hero h1{font-size:2.5rem}
+  .btn{padding:12px 14px}
+}
+@media(hover:none){.btn:hover{transform:none;box-shadow:0 8px 25px #ed286c55}}
+
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<div class="progress-wrap hidden" id="progressWrap" aria-label="Surprise journey progress"><div class="progress-top"><span>Our little journey</span><span id="progressLabel">0%</span></div><div class="progress-track"><div id="progressFill"></div></div></div>
+<div id="gate" class="screen">
+ <div class="panel">
+  <div class="eyebrow">A little surprise, made with love</div><div class="title">For N <span class="heart">♥</span></div>
+  <p class="subtitle">Before we step into a brand-new year, there's a little world of love and memories waiting for you.</p>
+  <label class="field">ENTER OUR SPECIAL DATE<input type="date" id="secretDate"></label>
+  <button class="btn" id="unlock">Unlock your surprise ♥</button><div class="hint" id="dateHint"></div>
+  <p class="subtitle" style="font-size:.85rem;margin-top:18px">A date only we know. A surprise only for you.</p>
+ </div>
+</div>
+<main id="main" class="hidden">
+ <header class="hero"><div class="hero-inner">
+  <div class="eyebrow">To my favourite person · from M</div>
+  <h1>Happy New Year<br>2027 <span class="heart">♥</span></h1>
+  <p>My favourite part of every year is having you in my life, N.<br>Here's to more laughter, little adventures and memories together.</p>
+  <div class="scroll-note">A FEW LITTLE SURPRISES FOR YOU ↓</div>
+ </div></header>
+
+ <section class="section">
+  <div class="eyebrow">Words from my heart</div><h2>A letter for you 💌</h2>
+  <p>Tap the envelope to open your letter. There's one more little surprise waiting inside.</p>
+  <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open love letter">
+   <div class="env-body"></div><div class="flap"></div><div class="seal">♥</div>
+  </div>
+  <article class="letter hidden" id="letter">
+   <h3>To my dearest N, ❤️</h3>
+   <p>Happy New Year, my love!</p>
+   <p>As 2027 begins, I want you to know how special you are to me. Thank you for being a beautiful part of my life and for making ordinary moments feel precious.</p>
+   <p>I hope this year brings you everything your heart wishes for: happiness, good health, success, peaceful days and countless reasons to smile. Whatever this new year brings, I hope we keep choosing each other, supporting each other and making memories we will look back on with a smile.</p>
+   <p>Here's to more silly laughs, sweet moments and dreams we make come true together.</p>
+   <p style="text-align:right"><strong>With all my love,<br>M ❤️</strong></p>
+
+   <!-- SECRET WISH IS INSIDE THE OPEN LETTER -->
+   <div class="wish-box">
+    <h4>💗 I have one little wish…</h4>
+    <p>I have one wish. If you want to know what it is, you have to enter our special secret code. Only someone who knows our little secret can reveal it. 🥹❤️</p>
+    <p style="text-align:center;font-size:.9rem">A tiny clue: it's a short word that connects us.</p>
+    <input class="secret-input" type="password" id="wishCode" placeholder="Enter the secret code" autocomplete="off">
+    <div style="text-align:center"><button class="btn" id="revealWish">Reveal my wish 💝</button></div>
+    <div class="hint" id="wishHint" aria-live="polite"></div>
+    <div class="wish-reveal hidden" id="wishMessage">
+      <strong>My one wish for 2027 ❤️</strong>
+      <p>My wish is that we keep making beautiful memories together, keep smiling through every season, and never stop choosing each other. I want to be beside you in the little moments and the big dreams. Let's make this year our most beautiful chapter yet. 💕</p>
+      <p><strong>Will you make this wish come true with me? 🥹</strong></p>
+    </div>
+   </div>
+  </article>
+ </section>
+
+ <section class="section">
+  <div class="eyebrow">Little moments, big feelings</div><h2>Our beautiful memories 📸</h2>
+  <p>Every picture holds a moment I want to keep close.</p>
+  <div class="gallery" id="gallery"></div>
+  <div class="gallery-note">A little collection of our favourite moments. ❤️</div>
+  <div><button class="btn secondary" id="prev">← Previous</button> <button class="btn secondary" id="next">Next →</button></div>
+ </section>
+
+ <section class="section" id="timelineSection">
+  <div class="eyebrow">Every chapter matters</div><h2>Our little timeline ✨</h2>
+  <p>Some moments become memories that stay with us forever. Replace these sample moments with your real dates and stories.</p>
+  <div class="timeline">
+   <div class="time-item"><span class="time-dot">♥</span><div><small>THE BEGINNING</small><h3>Our first conversation</h3><p>The start of something I never want to take for granted.</p></div></div>
+   <div class="time-item"><span class="time-dot">♥</span><div><small>A SPECIAL DAY</small><h3>Our first unforgettable memory</h3><p>One of those moments that still makes me smile.</p></div></div>
+   <div class="time-item"><span class="time-dot">♥</span><div><small>MORE TO COME</small><h3>Our next adventure</h3><p>There are so many beautiful chapters waiting for us.</p></div></div>
+  </div>
+ </section>
+
+ <section class="section" id="notesSection">
+  <div class="eyebrow">A little love, whenever you need it</div><h2>Open when… 💌</h2>
+  <p>Choose a little note. Each one has a reminder from my heart.</p>
+  <div class="notes-grid">
+   <button class="note-card" data-note="miss">💗<strong>When you miss me</strong><small>Tap to open</small></button>
+   <button class="note-card" data-note="sad">🌷<strong>When you feel sad</strong><small>Tap to open</small></button>
+   <button class="note-card" data-note="smile">😊<strong>When you need a smile</strong><small>Tap to open</small></button>
+   <button class="note-card" data-note="special">✨<strong>When you need to feel special</strong><small>Tap to open</small></button>
+  </div>
+  <div class="note-message hidden" id="noteMessage" aria-live="polite"></div>
+ </section>
+
+ <section class="section" id="quizSection">
+  <div class="eyebrow">Just for fun</div><h2>How well do you know us? 🥰</h2>
+  <p>A tiny love quiz — no pressure, just smiles.</p>
+  <div class="quiz-card" id="quizCard">
+   <div class="quiz-count" id="quizCount">Question 1 of 3</div><h3 id="quizQuestion">Who is more likely to send a random cute message?</h3>
+   <div class="quiz-options" id="quizOptions"></div><div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+   <button class="btn secondary hidden" id="quizNext">Next question →</button>
+  </div>
+ </section>
+
+ <section class="section final-section" id="finalSection">
+  <div class="eyebrow">One more thing, my love</div><h2>Here's to our forever ❤️</h2>
+  <p class="final-promise">New year, new memories, new dreams… but the one thing I never want to change is us. I want to choose you, again and again. Happy New Year, my love!</p>
+  <button class="btn" id="finalFireworks">Make a wish with me ✨</button>
+  <div class="final-result hidden" id="finalResult">If I get to make one wish, it will always be for more beautiful days with you. ❤️</div>
+ </section>
+
+ <section class="section">
+  <div class="eyebrow">Press play and think of us</div><h2>Our special songs 🎵</h2>
+  <p>I picked these songs for you. Choose one and let it play. ❤️</p>
+  <div class="music-card"><div class="vinyl" id="vinyl"></div><h3 id="songTitle">A song for N</h3>
+   <p id="songStatus" style="font-size:.85rem">Choose a song from our playlist below.</p>
+   <div class="song-list" id="songList"></div><audio id="audio" controls preload="metadata"></audio>
+   <div style="margin-top:14px"><button class="btn secondary" id="previousSong">⏮ Previous</button> <button class="btn secondary" id="nextSong">Next ⏭</button></div>
+  </div>
+  <p class="gallery-note">Add MP3 files to the songs folder and update the SONGS list in script.js (inside this HTML file).</p>
+ </section>
+ <footer class="footer">Made with love, just for you, N. · M ♥</footer>
+</main>
+<script>
+// Date password for the first screen
+const DATE_PASSWORD = "2025-01-01";
+// Secret code for revealing the wish inside the opened letter
+const WISH_SECRET_CODE = "me";
+
+// Add your own audio files in the songs folder and list their paths here.
+const SONGS = [
+ { title: "Our Song 1", file: "songs/song1.mp3" },
+ { title: "Our Song 2", file: "songs/song2.mp3" },
+ { title: "Our Song 3", file: "songs/song3.mp3" }
+];
+
+const gate=document.getElementById("gate"),main=document.getElementById("main");
+document.getElementById("unlock").addEventListener("click",()=>{
+ const entered=document.getElementById("secretDate").value,hint=document.getElementById("dateHint");
+ if(!entered){hint.textContent="Choose our special date first, sweetheart ♥";return;}
+ if(entered!==DATE_PASSWORD){hint.textContent="Not quite! Try our special date again 💗";return;}
+ gate.classList.add("hidden");main.classList.remove("hidden");progressWrap.classList.remove("hidden");window.scrollTo(0,0);updateProgress();startFireworks();setInterval(makeHeart,950);
+});
+
+// Envelope opens the letter. The wish-code field is only visible inside it.
+const envelope=document.getElementById("envelope"),letter=document.getElementById("letter");
+function toggleLetter(){envelope.classList.toggle("open");letter.classList.toggle("hidden");if(!letter.classList.contains("hidden")){letter.classList.remove("typing");void letter.offsetWidth;letter.classList.add("typing");}}
+envelope.addEventListener("click",toggleLetter);
+envelope.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toggleLetter();}});
+
+// Reveal wish only after the correct code is entered.
+document.getElementById("revealWish").addEventListener("click",checkWishCode);
+document.getElementById("wishCode").addEventListener("keydown",e=>{if(e.key==="Enter")checkWishCode();});
+function checkWishCode(){
+ const code=document.getElementById("wishCode").value.trim().toLowerCase();
+ const hint=document.getElementById("wishHint");
+ if(!code){hint.textContent="Enter our secret code first, my love. 💗";return;}
+ if(code!==WISH_SECRET_CODE.toLowerCase()){hint.textContent="That isn't the secret code. Try again, sweetheart. 💕";return;}
+ hint.textContent="";
+ document.getElementById("wishMessage").classList.remove("hidden");
+ document.getElementById("wishCode").disabled=true;
+ document.getElementById("revealWish").disabled=true;
+ document.getElementById("revealWish").textContent="Wish unlocked ❤️";
+}
+
+// Memories slideshow: add your own image filenames to this array.
+// Place each photo in the images folder beside this index.html file.
+const PHOTOS = [
+  { file: "images/dummy1.svg", caption: "Our first hello ♥" },
+  { file: "images/dummy2.svg", caption: "Little adventures together ✨" },
+  { file: "images/dummy3.svg", caption: "Your beautiful smile 😊" },
+  { file: "images/dummy4.svg", caption: "Golden evening memories 🌅" },
+  { file: "images/dummy5.svg", caption: "Sweet little surprises 🎁" },
+  { file: "images/dummy6.svg", caption: "Conversations under the stars 🌙" },
+  { file: "images/dummy7.svg", caption: "Our favourite little moments 🌷" },
+  { file: "images/dummy8.svg", caption: "Forever and always ❤️" }
+];
+const gallery=document.getElementById("gallery");let currentPhoto=0,slideTimer;
+PHOTOS.forEach((photo,index)=>{
+ const card=document.createElement("div");card.className="photo";
+ const img=document.createElement("img");img.src=photo.file;img.alt=photo.caption;
+ img.onload=()=>{if(index===0)showSlide(0);};
+ img.onerror=()=>{card.style.display="none";};
+ const cap=document.createElement("span");cap.textContent=photo.caption;
+ card.append(img,cap);gallery.append(card);
+});
+function showSlide(n){const cards=[...gallery.children].filter(c=>c.querySelector("img").complete && c.querySelector("img").naturalWidth>0);if(!cards.length)return;currentPhoto=(n+cards.length)%cards.length;[...gallery.children].forEach(c=>c.style.display="none");cards[currentPhoto].style.display="block";}
+function resetSlideshow(){clearInterval(slideTimer);showSlide(currentPhoto);if(PHOTOS.length>1)slideTimer=setInterval(()=>showSlide(currentPhoto+1),3500);}
+document.getElementById("prev").addEventListener("click",()=>showSlide(currentPhoto-1));
+document.getElementById("next").addEventListener("click",()=>showSlide(currentPhoto+1));
+resetSlideshow();
+
+// Playlist: add songs/song1.mp3 etc. and edit the SONGS array above.
+const audio=document.getElementById("audio"),vinyl=document.getElementById("vinyl"),songList=document.getElementById("songList");let currentSong=-1;
+function renderSongs(){songList.innerHTML="";SONGS.forEach((song,index)=>{const b=document.createElement("button");b.className="song-choice";b.type="button";b.innerHTML=`♫ ${song.title}<small>Tap to play</small>`;b.addEventListener("click",()=>playSong(index));songList.append(b);});}
+function playSong(index){if(!SONGS.length)return;currentSong=(index+SONGS.length)%SONGS.length;const song=SONGS[currentSong];audio.src=song.file;document.getElementById("songTitle").textContent=song.title;document.getElementById("songStatus").textContent="Loading your song… ♥";[...songList.children].forEach((b,i)=>b.classList.toggle("active",i===currentSong));audio.play().catch(()=>document.getElementById("songStatus").textContent="Check that this audio file exists in the songs folder. ♥");}
+document.getElementById("previousSong").addEventListener("click",()=>{if(currentSong<0)playSong(0);else playSong(currentSong-1);});
+document.getElementById("nextSong").addEventListener("click",()=>{if(currentSong<0)playSong(0);else playSong(currentSong+1);});
+audio.addEventListener("ended",()=>{if(currentSong<SONGS.length-1)playSong(currentSong+1);});
+audio.addEventListener("play",()=>{vinyl.classList.add("playing");document.getElementById("songStatus").textContent="Playing our song… ♥";});
+audio.addEventListener("pause",()=>{vinyl.classList.remove("playing");if(!audio.ended)document.getElementById("songStatus").textContent="Paused — press play whenever you're ready ♥";});
+renderSongs();
+
+// Scroll progress indicator for the surprise journey.
+const progressWrap=document.getElementById("progressWrap"),progressFill=document.getElementById("progressFill"),progressLabel=document.getElementById("progressLabel");
+function updateProgress(){const doc=document.documentElement,range=doc.scrollHeight-innerHeight,pct=range>0?Math.min(100,Math.round(scrollY/range*100)):100;progressFill.style.width=pct+"%";progressLabel.textContent=pct+"%";}
+window.addEventListener("scroll",updateProgress,{passive:true});
+
+// Open-when love notes.
+const noteCopy={miss:"If you miss me, close your eyes for a second and remember that you are loved more than these words can ever explain. I am sending you the biggest hug. ❤️",sad:"You don't have to be cheerful every moment. Take your time, breathe, and remember I am always cheering for you. You mean so much to me. 🌷",smile:"Here is your reminder: your smile is one of my favourite things in this world. I hope something lovely happens today — and if not, I hope this note helps. 😊",special:"You are not ordinary to me. You are precious, irreplaceable, and one of the best parts of my life. Never forget how special you are. ✨"};
+document.querySelectorAll(".note-card").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".note-card").forEach(x=>x.classList.remove("active"));b.classList.add("active");const box=document.getElementById("noteMessage");box.textContent=noteCopy[b.dataset.note];box.classList.remove("hidden");}));
+
+// Playful couple quiz. Correct choices are intentionally editable below.
+const quizItems=[
+ {q:"Who is more likely to send a random cute message?",a:["M","N","Both of us"],correct:2,reply:"The sweetest answer: both of us. Keep those little messages coming! ❤️"},
+ {q:"What should we collect more of in 2027?",a:["Beautiful memories","Small adventures","All of these"],correct:2,reply:"Exactly — all of these, and a thousand more together. ✨"},
+ {q:"What is my favourite kind of future?",a:["A future with more laughter","A future with more memories","A future with you in it"],correct:2,reply:"You got it. Every version of my favourite future has you in it. 💗"}
+];
+let quizIndex=0;
+function renderQuiz(){const item=quizItems[quizIndex];document.getElementById("quizCount").textContent=`Question ${quizIndex+1} of ${quizItems.length}`;document.getElementById("quizQuestion").textContent=item.q;document.getElementById("quizFeedback").textContent="";const opts=document.getElementById("quizOptions");opts.innerHTML="";item.a.forEach((answer,i)=>{const b=document.createElement("button");b.className="quiz-option";b.textContent=answer;b.addEventListener("click",()=>{[...opts.children].forEach(x=>x.disabled=true);b.classList.add("chosen");document.getElementById("quizFeedback").textContent=item.reply;document.getElementById("quizNext").classList.remove("hidden");});opts.append(b);});document.getElementById("quizNext").textContent=quizIndex===quizItems.length-1?"Finish our little quiz ♥":"Next question →";document.getElementById("quizNext").classList.add("hidden");}
+document.getElementById("quizNext").addEventListener("click",()=>{if(quizIndex<quizItems.length-1){quizIndex++;renderQuiz();}else{document.getElementById("quizQuestion").textContent="You made it to the end!";document.getElementById("quizOptions").innerHTML="";document.getElementById("quizFeedback").textContent="My favourite answer will always be: us. ❤️";document.getElementById("quizNext").classList.add("hidden");}});renderQuiz();
+
+// Final surprise: a bigger burst of fireworks.
+document.getElementById("finalFireworks").addEventListener("click",()=>{for(let i=0;i<5;i++)setTimeout(burst,i*260);document.getElementById("finalResult").classList.remove("hidden");document.getElementById("finalFireworks").textContent="A wish made with love ♥";});
+
+// Subtle floating hearts follow pointer on desktop; disabled for touch screens.
+let lastCursorHeart=0;document.addEventListener("pointermove",e=>{if(matchMedia("(hover: none)").matches)return;const now=Date.now();if(now-lastCursorHeart<95)return;lastCursorHeart=now;const h=document.createElement("span");h.className="cursor-heart";h.textContent="♥";h.style.left=e.clientX+"px";h.style.top=e.clientY+"px";document.body.append(h);setTimeout(()=>h.remove(),850);},{passive:true});
+
+// Floating hearts
+function makeHeart(){if(main.classList.contains("hidden"))return;const el=document.createElement("div");el.className="floating";el.textContent=["♥","♡","✦","💕"][Math.floor(Math.random()*4)];el.style.left=Math.random()*100+"vw";el.style.fontSize=(14+Math.random()*20)+"px";el.style.animationDuration=(6+Math.random()*5)+"s";document.body.append(el);setTimeout(()=>el.remove(),11000);}
+
+// Fireworks
+const canvas=document.getElementById("fireworks"),ctx=canvas.getContext("2d");let W,H,particles=[];
+function resize(){const dpr=window.devicePixelRatio||1;W=innerWidth;H=innerHeight;canvas.width=W*dpr;canvas.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+addEventListener("resize",resize);resize();
+function burst(){const x=Math.random()*W,y=70+Math.random()*H*.55,hue=330+Math.random()*45;for(let i=0;i<55;i++){const a=Math.PI*2*i/55,s=1.3+Math.random()*3.5;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:55+Math.random()*25,hue});}}
+let fireworksStarted=false;
+function startFireworks(){if(fireworksStarted)return;fireworksStarted=true;burst();setInterval(burst,1050);function draw(){ctx.clearRect(0,0,W,H);particles=particles.filter(p=>p.life>0);particles.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.vx*=.99;p.life--;ctx.globalAlpha=Math.max(0,p.life/75);ctx.fillStyle=`hsl(${p.hue},100%,75%)`;ctx.beginPath();ctx.arc(p.x,p.y,2,0,Math.PI*2);ctx.fill();});ctx.globalAlpha=1;requestAnimationFrame(draw);}draw();}
+</script>
+</body>
+</html>

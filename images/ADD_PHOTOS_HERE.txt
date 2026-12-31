@@ -1,0 +1,1 @@
+Put your photos in this folder. The website slideshow is configured for photo1.jpg, photo2.jpg, and photo3.jpg. Edit the PHOTOS array in ../index.html if you want different filenames or captions.
